@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Темп — шахматы с тренером</title>
+<link rel="stylesheet" href="style.css">
+<header><nav><strong><span id="logo"></span>Темп</strong><button id="stats" title="Статистика" data-i="ChartNoAxesColumnIncreasing"></button><button id="sound" aria-label="Звук"></button></nav></header>
+<main>
+<section>
+<div class="player"><i data-i="Bot"></i><b id="rival"></b><small id="level"></small><span id="top"></span></div>
+<div id="board"></div>
+<div class="player"><i data-i="UserRound"></i><b>Вы</b><small id="rating"></small><span id="bottom"></span></div>
+</section>
+<aside>
+<article>
+<h2>Соперник</h2>
+<div class="tabs"><button id="auto" data-i="Sparkles">Тренер</button><button id="manual" data-i="SlidersHorizontal">Уровень</button></div>
+<div class="row"><b id="strength"></b><em id="diff"></em></div>
+<input type="range" min="100" max="3190" step="5" id="range" aria-label="Сила бота">
+<p id="info"></p>
+<label>Играть за</label>
+<div class="tabs" id="colors"><button value="w"><u></u>Белых</button><button value="b"><u></u>Чёрных</button><button value="?" title="Случайный цвет" aria-label="Случайный цвет" data-i="Shuffle"></button></div>
+<button id="start" class="primary" data-i="Plus">Новая партия</button>
+</article>
+<article id="log"><div class="row"><h2>Ходы</h2><button id="copy" title="Скопировать PGN" aria-label="Скопировать PGN" data-i="Copy"></button></div>
+<div id="history"></div>
+<div id="message" role="status"></div>
+<button id="review" data-i="ChartNoAxesColumnIncreasing">Анализ партии</button><div class="actions"><button id="hint" data-i="Lightbulb">Подсказка</button><button id="undo" data-i="Undo2" title="Отменить ход" aria-label="Отменить ход"></button><button id="resign" data-i="Flag" title="Сдаться" aria-label="Сдаться"></button></div>
+</article>
+</aside>
+<aside id="analysis" hidden>
+<article>
+<div class="row"><h2>Анализ партии</h2><button id="close" aria-label="Закрыть">✕</button></div>
+<progress id="progress"></progress><div id="status"></div>
+<div id="detail"></div>
+<div class="row" id="controls"><button id="prev">←</button><button id="variant">Показать лучший</button><button id="next">→</button></div>
+</article>
+<article id="results"><div class="row"><h2>Все ходы</h2><small id="count"></small></div><div id="list"></div></article>
+</aside>
+</main>
+<dialog><h2></h2><div id="body"></div><footer></footer></dialog>
+<script src="chess.js"></script><script src="engine.js"></script><script src="art.js"></script><script src="wood.js"></script><script src="app.js"></script>
+</html>
